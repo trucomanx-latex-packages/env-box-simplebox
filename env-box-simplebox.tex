@@ -1,0 +1,262 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{env-box-simplebox}
+\usepackage{lipsum}
+\usepackage{comment}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{mdframed}
+
+%opening
+\title{env-box-simplebox package}
+\author{Fernando Pujaico Rivera}
+
+\NewEnvBoxSimpleBoxGlobal[
+PreTitleName=THEOREM,
+]{theorem-simplebox}{TheoremSimpleBoxCounter}{TheoremSimpleBoxListingExt}
+
+
+\NewEnvBoxSimpleBoxGlobal[
+PreTitleName=DEFINITION,
+CounterWith=section,
+BackColor=yellow!5,
+FrameColor=blue!50!black,
+TitleColor=blue!50!black,
+TitleFont=\bfseries,
+Thickness=1pt,
+BeforeSpaceLength=4pt,
+AfterSpaceLength=0pt,
+ImageObject={\color{blue!50!black}\ding{112}},
+PostImageObject=\hspace{1pt},
+QedSymbol={\hfill\;QED},
+TitleFrameColor=blue!50!black,
+TitleBackColor=blue!5!white,
+ArcLength=8pt,
+ShadowColor=black,
+SolidShadow=true,
+LeftPaddingLength=1ex,
+RightPaddingLength=1ex,
+TopPaddingLength=2ex,
+BottomPaddingLength=1ex
+]{definition-simplebox}{DefinitionSimpleBoxCounter}{DefinitionSimpleBoxListingExt}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Creates a theorem-simplebox environment
+\end{abstract}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Install package}\label{sec:install}
+Put the env-box-simplebox.sty file in any of these locations
+\begin{itemize}
+\item Put the \texttt{env-box-simplebox.sty} file in the same path of main tex file, or.
+\item Execute the commmand:
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+kpsewhich -var-value=TEXMFHOME
+\end{verbatim}
+\end{mdframed}
+and this returns the path of local tex files. By example, if returns 
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+/home/username/texmf
+\end{verbatim}
+\end{mdframed}
+then, put the \texttt{env-box-simplebox.sty} file in the directory.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+/home/username/texmf/tex/latex/env-box-simplebox/env-box-simplebox.sty
+\end{verbatim}
+\end{mdframed}
+\end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Install and compile when we use a custom path}
+If we put the \texttt{env-box-simplebox.sty} style file in the path \texttt{/path/of/styles}.
+Then, we need follow the next steps to compile the \texttt{maincode.tex} main tex file that use the \verb|\usepackage{env-box-simplebox}| code.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+export TEXINPUTS=/path/of/styles:$TEXINPUTS
+pdflatex maincode
+pdflatex maincode
+pdflatex maincode
+\end{verbatim}
+\end{mdframed}
+The last commands are executed from the path of \texttt{maincode.tex} file.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Load the package}
+To load the package use the next command in the preamble of main tex document.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\usepackage{env-box-simplebox}
+\end{verbatim}
+\end{mdframed}
+
+The command \texttt{usepackage} find the \texttt{env-box-simplebox.sty} file 
+in the directories listed in the Section \ref{sec:install}.
+By other side, if we locate the \texttt{env-box-simplebox.sty} file in
+\texttt{/some/path}, then we can load the package using the next command.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\usepackage{/some/path/env-box-simplebox}
+\end{verbatim}
+\end{mdframed}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using the package}
+They are shown some examples use of all macros in the package.
+All the code should setted before the \verb|\begin{document}|.
+
+
+The next code generates an enviroment called \texttt{theorem-simplebox} with 
+a counter name \texttt{TheoremSimpleBox} \texttt{Counter},
+a file extension name \texttt{TheoremSimpleBoxListingExt} and 
+pre-title name \texttt{Theorem}.
+
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\NewEnvBoxSimpleBoxGlobal[
+    PreTitleName=THEOREM,
+]{theorem-simplebox}{TheoremSimpleBoxCounter}{TheoremSimpleBoxListingExt}
+\end{verbatim}
+\end{mdframed}
+
+%%
+
+The next code generates an enviroment called \texttt{definition-simplebox} with 
+a counter name \texttt{Definition} \texttt{SimpleBoxCounter},
+a file extension name \texttt{DefinitionSimpleBoxListingExt} and 
+pre-title name \texttt{Definition}.
+
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\NewEnvBoxSimpleBoxGlobal[
+    PreTitleName=DEFINITION,
+    CounterWith=section,
+    BackColor=yellow!5,
+    FrameColor=blue!50!black,
+    TitleColor=blue!50!black,
+    TitleFont=\bfseries,
+    Thickness=1pt,
+    BeforeSpaceLength=4pt,
+    AfterSpaceLength=0pt,
+    ImageObject={\color{blue!50!black}\ding{112}},
+    PostImageObject=\hspace{1pt},
+    QedSymbol={\hfill\;QED},
+    TitleFrameColor=blue!50!black,
+    TitleBackColor=blue!5!white,
+    ArcLength=8pt,
+    ShadowColor=black,
+    SolidShadow=true,
+    LeftPaddingLength=1ex,
+    RightPaddingLength=1ex,
+    TopPaddingLength=2ex,
+    BottomPaddingLength=1ex
+]{definition-simplebox}{DefinitionSimpleBoxCounter}{DefinitionSimpleBoxListingExt}
+\end{verbatim}
+\end{mdframed}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using created enviroment}
+Some examples will be presented in this section.
+
+%
+
+The next code shows the use of \texttt{theorem-simplebox} enviroment.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\begin{theorem-simplebox}
+\lipsum[1][1-3]
+\end{theorem-simplebox}
+\end{verbatim}
+\end{mdframed}
+
+\begin{theorem-simplebox}
+\lipsum[1][1-3]
+\end{theorem-simplebox}
+
+%
+
+
+The next code shows the use of \texttt{definition-simplebox} enviroment.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\begin{definition-simplebox}
+\lipsum[1][1-3]
+\end{definition-simplebox}
+\end{verbatim}
+\end{mdframed}
+
+\begin{definition-simplebox}
+\lipsum[1][1-3]
+\end{definition-simplebox}
+
+%
+
+The Theorem \ref{theo:A} shows the use of \texttt{theorem-simplebox} 
+enviroment with title and reference label.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\begin{theorem-simplebox}[Theorem with title and reference]
+\label{theo:A}
+\lipsum[1][1-3]
+\end{theorem-simplebox}
+\end{verbatim}
+\end{mdframed}
+
+\begin{theorem-simplebox}[Theorem with title and reference]
+\label{theo:A}
+\lipsum[1][1-3]
+\end{theorem-simplebox}
+
+The Definition \ref{def:A} shows the use of \texttt{definition-simplebox} 
+enviroment with title and reference label.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\begin{definition-simplebox}[Definition with title and reference]
+\label{def:A}
+\lipsum[1][1-3]
+\end{definition-simplebox}
+\end{verbatim}
+\end{mdframed}
+
+\begin{definition-simplebox}[Definition with title and reference]
+\label{def:A}
+\lipsum[1][1-3]
+\end{definition-simplebox}
+
+
+\section{Listing the enviroment}
+
+The next code shows the use of listing of the \texttt{theorem-simplebox} environment;
+the listing is shown like  a non numbered section,
+this by the use of command \texttt{section*}.
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\tcblistof[\section*]{TheoremSimpleBoxListingExt}{List of theorem-simplebox}
+\end{verbatim}
+\end{mdframed}
+
+\tcblistof[\section*]{TheoremSimpleBoxListingExt}{List of theorem-simplebox}
+
+\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
+\begin{verbatim}
+\tcblistof[\section*]{DefinitionSimpleBoxListingExt}{List of definition-simplebox}
+\end{verbatim}
+\end{mdframed}
+\tcblistof[\section*]{DefinitionSimpleBoxListingExt}{List of definition-simplebox}
+
+
+\end{document}
