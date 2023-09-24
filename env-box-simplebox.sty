@@ -14,6 +14,7 @@
 \RequirePackage{xkeyval} %%\setkeys
 \RequirePackage{xifthen}
 \RequirePackage{xstring}
+\RequirePackage{varwidth}
 
 \RequirePackage{pifont} %% \ding{111}
 
@@ -113,7 +114,9 @@
 \DefLenCtxVar{#2}{BottomPaddingLengthDat}
 \DefLenCtxVar{#2}{Thickness}
 \DefLenCtxVar{#2}{ArcLengthDat}
+\DefLenCtxVar{#2}{TitleExtraLengthDat}
 
+\define@key{NewEnvBoxSimpleBoxGlobalKeys}{Breakable}{\DefCtxVar{#2}{BreakableDat}{##1}}
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{CounterWith}{\DefCtxVar{#2}{CounterWithDat}{##1}}
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{BackColor}{\DefCtxVar{#2}{BackColorDat}{##1}}
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{FrameColor}{\DefCtxVar{#2}{FrameColorDat}{##1}}
@@ -131,6 +134,7 @@
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{ShadowColor}{\DefCtxVar{#2}{ShadowColorDat}{##1}}
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{SolidShadow}{\DefCtxVar{#2}{SolidShadowDat}{##1}}
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{ArcLength}{\SetLenCtxVar{#2}{ArcLengthDat}{##1}}
+\define@key{NewEnvBoxSimpleBoxGlobalKeys}{TitleExtraLength}{\SetLenCtxVar{#2}{TitleExtraLengthDat}{##1}}
 
 %
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{LeftPaddingLength}{\SetLenCtxVar{#2}{LeftPaddingLengthDat}{##1}}
@@ -147,11 +151,13 @@ FrameColor=red!50!black,
 TitleColor=red!50!black,
 TitleFrameColor=blue!50!black,
 TitleBackColor=blue!5!white,
+TitleExtraLength=0pt,
 TitleFont=\bfseries,
+Breakable=true,
 Thickness=1pt,
 ArcLength=8pt,
-BeforeSpaceLength=4pt,
-AfterSpaceLength=0pt,
+BeforeSpaceLength=1ex,
+AfterSpaceLength=1ex,
 ImageObject={\color{red!50!black}\ding{113}},
 PostImageObject=\hspace{1pt},
 QedSymbol={},%% simbolo o objeto al final del enviroment {\hfill$\blacksquare$}
@@ -211,24 +217,24 @@ overlay unbroken and first={
     {%
       %\ifdefempty{\tcbtitletext} 
       \if##1\@empty\relax\relax
-            %\addtocounter{theoremCounter}{-1}\refstepcounter{theoremCounter}%
             \DatCtxVar{#2}{ImageObjectDat}
             \DatCtxVar{#2}{PostImageObjectDat}%
+\begin{varwidth}[t]{\linewidth-30pt+\DatCtxVar{#2}{TitleExtraLengthDat}}
             \textcolor{\DatCtxVar{#2}{TitleColorDat}}%
             {\DatCtxVar{#2}{TitleFontDat}\DatCtxVar{#2}{PreTitleNameDat}\;\thetcbcounter} %
-            %\refstepcounter{theoremCounter}
+\end{varwidth}
       \else
-            %\addtocounter{theoremCounter}{-1}\refstepcounter{theoremCounter}%
             \DatCtxVar{#2}{ImageObjectDat}
             \DatCtxVar{#2}{PostImageObjectDat}%
-            \textcolor{\DatCtxVar{#2}{TitleColorDat}}%
-            {\DatCtxVar{#2}{TitleFontDat}\DatCtxVar{#2}{PreTitleNameDat}\;\thetcbcounter\;-- ##1} %
-            %\refstepcounter{theoremCounter}
+\begin{varwidth}[t]{\linewidth-30pt+\DatCtxVar{#2}{TitleExtraLengthDat}}
+\textcolor{\DatCtxVar{#2}{TitleColorDat}}%
+{\DatCtxVar{#2}{TitleFontDat}\DatCtxVar{#2}{PreTitleNameDat}\;\thetcbcounter\;-- ##1} %
+\end{varwidth}
       \fi
     };
 },
   %
-  breakable,
+  breakable=\DatCtxVar{#2}{BreakableDat},
   enhanced,
   before={\vspace{\DatCtxVar{#2}{BeforeSpaceLengthDat}}},
   after={\vspace{\DatCtxVar{#2}{AfterSpaceLengthDat}}},
