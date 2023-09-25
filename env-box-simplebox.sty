@@ -112,7 +112,7 @@
 \DefLenCtxVar{#2}{RightPaddingLength}
 \DefLenCtxVar{#2}{TopPaddingLength}
 \DefLenCtxVar{#2}{BottomPaddingLength}
-\DefLenCtxVar{#2}{Thickness}
+\DefLenCtxVar{#2}{ThicknessLength}
 \DefLenCtxVar{#2}{ArcLength}
 \DefLenCtxVar{#2}{TitleExtraLength}
 \DefLenCtxVar{#2}{BeforeSpaceLength}
@@ -127,7 +127,7 @@
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{TitleColor}{\DefCtxVar{#2}{TitleColor}{##1}}
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{TitleFont}{\DefCtxVar{#2}{TitleFont}{##1}}
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{PreTitleName}{\DefCtxVar{#2}{PreTitleName}{##1}}
-\define@key{NewEnvBoxSimpleBoxGlobalKeys}{Thickness}{\DefCtxVar{#2}{Thickness}{##1}}
+\define@key{NewEnvBoxSimpleBoxGlobalKeys}{ThicknessLength}{\SetLenCtxVar{#2}{ThicknessLength}{##1}}
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{BeforeSpaceLength}{\SetLenCtxVar{#2}{BeforeSpaceLength}{##1}}
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{AfterSpaceLength}{\SetLenCtxVar{#2}{AfterSpaceLength}{##1}}
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{ImageObject}{\DefCtxVar{#2}{ImageObject}{##1}}
@@ -156,7 +156,7 @@ TitleBackColor=blue!5!white,
 TitleExtraLength=0pt,
 TitleFont=\bfseries,
 Breakable=true,
-Thickness=1pt,
+ThicknessLength=1pt,
 ArcLength=8pt,
 BeforeSpaceLength=1ex,
 AfterSpaceLength=1ex,
@@ -206,10 +206,10 @@ number within=\DatCtxVar{#2}{CounterWith}
   top=\DatCtxVar{#2}{TopPaddingLength},
   bottom=\DatCtxVar{#2}{BottomPaddingLength},
   %
-  leftrule=\DatCtxVar{#2}{Thickness}, 
-  toprule=\DatCtxVar{#2}{Thickness}, 
-  rightrule=\DatCtxVar{#2}{Thickness}, 
-  bottomrule=\DatCtxVar{#2}{Thickness},
+  leftrule=\DatCtxVar{#2}{ThicknessLength}, 
+  toprule=\DatCtxVar{#2}{ThicknessLength}, 
+  rightrule=\DatCtxVar{#2}{ThicknessLength}, 
+  bottomrule=\DatCtxVar{#2}{ThicknessLength},
   %
   drop shadow=\DatCtxVar{#2}{ShadowColor},
   enlarge top by=\topsep,
