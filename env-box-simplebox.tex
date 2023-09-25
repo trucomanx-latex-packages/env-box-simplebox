@@ -94,36 +94,28 @@ Put the env-box-simplebox.sty file in any of these locations
 \begin{itemize}
 \item Put the \texttt{env-box-simplebox.sty} file in the same path of main tex file, or.
 \item Execute the commmand:
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 kpsewhich -var-value=TEXMFHOME
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 and this returns the path of local tex files. By example, if returns 
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 /home/username/texmf
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 then, put the \texttt{env-box-simplebox.sty} file in the directory.
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 /home/username/texmf/tex/latex/env-box-simplebox/env-box-simplebox.sty
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 \end{itemize}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Install and compile when we use a custom path}
 If we put the \texttt{env-box-simplebox.sty} style file in the path \texttt{/path/of/styles}.
 Then, we need follow the next steps to compile the \texttt{maincode.tex} main tex file that use the \verb|\usepackage{env-box-simplebox}| code.
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 export TEXINPUTS=/path/of/styles:$TEXINPUTS
 pdflatex maincode
 pdflatex maincode
 pdflatex maincode
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 The last commands are executed from the path of \texttt{maincode.tex} file.
 
 
