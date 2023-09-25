@@ -115,6 +115,8 @@
 \DefLenCtxVar{#2}{Thickness}
 \DefLenCtxVar{#2}{ArcLength}
 \DefLenCtxVar{#2}{TitleExtraLength}
+\DefLenCtxVar{#2}{BeforeSpaceLength}
+\DefLenCtxVar{#2}{AfterSpaceLength}
 
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{Breakable}{\DefCtxVar{#2}{Breakable}{##1}}
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{CounterWith}{\DefCtxVar{#2}{CounterWith}{##1}}
@@ -126,8 +128,8 @@
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{TitleFont}{\DefCtxVar{#2}{TitleFont}{##1}}
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{PreTitleName}{\DefCtxVar{#2}{PreTitleName}{##1}}
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{Thickness}{\DefCtxVar{#2}{Thickness}{##1}}
-\define@key{NewEnvBoxSimpleBoxGlobalKeys}{BeforeSpaceLength}{\DefCtxVar{#2}{BeforeSpaceLength}{##1}}
-\define@key{NewEnvBoxSimpleBoxGlobalKeys}{AfterSpaceLength}{\DefCtxVar{#2}{AfterSpaceLength}{##1}}
+\define@key{NewEnvBoxSimpleBoxGlobalKeys}{BeforeSpaceLength}{\SetLenCtxVar{#2}{BeforeSpaceLength}{##1}}
+\define@key{NewEnvBoxSimpleBoxGlobalKeys}{AfterSpaceLength}{\SetLenCtxVar{#2}{AfterSpaceLength}{##1}}
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{ImageObject}{\DefCtxVar{#2}{ImageObject}{##1}}
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{PostImageObject}{\DefCtxVar{#2}{PostImageObject}{##1}}
 \define@key{NewEnvBoxSimpleBoxGlobalKeys}{QedSymbol}{\DefCtxVar{#2}{QedSymbol}{##1}}

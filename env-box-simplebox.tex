@@ -22,7 +22,7 @@
   %xleftmargin=2ex,
   %xrightmargin=2ex,
   classoffset=1,
-  morekeywords={NewEnvBoxSimpleBoxGlobal,DefCtxVar},
+  morekeywords={NewEnvBoxSimpleBoxGlobal,DefCtxVar,SetLenCtxVar},
   keywordstyle=\color{red!50!black},
   classoffset=2,
   morekeywords={lipsum,tcblistof,ding},
@@ -235,13 +235,13 @@ environment with title and reference label.
 \begin{lstlisting}[style=mystyle]
 \begin{theorem-simplebox}[Theorem with title and reference]
 \label{theo:A}
-\lipsum[1][1-4]
+\lipsum[1][1-3]
 \end{theorem-simplebox}
 \end{lstlisting}
 
 \begin{theorem-simplebox}[Theorem with title and reference]
 \label{theo:A}
-\lipsum[1][1-4]
+\lipsum[1][1-3]
 \end{theorem-simplebox}
 
 The Definition \ref{def:A} shows the use of \texttt{definition-simplebox} 
@@ -249,13 +249,13 @@ environment with title and reference label.
 \begin{lstlisting}[style=mystyle]
 \begin{definition-simplebox}[Definition with title and reference]
 \label{def:A}
-\lipsum[1][1-5]
+\lipsum[1][1-3]
 \end{definition-simplebox}
 \end{lstlisting}
 
 \begin{definition-simplebox}[Definition with title and reference]
 \label{def:A}
-\lipsum[1][1-5]
+\lipsum[1][1-3]
 \end{definition-simplebox}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -273,6 +273,7 @@ environment was configured as not breakable.
 
 \begin{lstlisting}[style=mystyle]
 \DefCtxVar{definition-simplebox}{Breakable}{false}
+\SetLenCtxVar{definition-simplebox}{BeforeSpaceLength}{-2ex}
 
 \begin{wrapfigure}{r}{0.5\textwidth}
 \begin{definition-simplebox}[Information with title and reference]
@@ -280,9 +281,11 @@ environment was configured as not breakable.
 \lipsum[1][1-3]
 \end{definition-simplebox}
 \end{wrapfigure}
+The text, that ...
 \end{lstlisting}
 
 \DefCtxVar{definition-simplebox}{Breakable}{false}
+\SetLenCtxVar{definition-simplebox}{BeforeSpaceLength}{-2ex}
 
 \begin{wrapfigure}{r}{0.5\textwidth}
 \begin{definition-simplebox}[Information with title and reference]
